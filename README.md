@@ -35,8 +35,8 @@ zookeeper_url: http://www.us.apache.org/dist/zookeeper/zookeeper-{{zookeeper_ver
 
 # Flag that selects if systemd or upstart will be used for the init service:
 # Note: by default Ubuntu 15.04 and later use systemd (but support switch to upstart)
-zookeeper_debian_systemd_enabled: "{{ ansible_facts["distribution_version"] |version_compare(15.04, '>=') }}"
-zookeeper_debian_apt_install: false
+zookeeper_debian_systemd_enabled: >-
+  {{ ansible_facts["distribution_version"] is version("15.04", ">=") }}zookeeper_debian_apt_install: false
 # (Optional:) add custom 'ppa' repositories depending on the distro version (only with debian_apt_install=true)
 # Example: to use a community zookeeper v3.4.8 deb pkg for Ubuntu 14.04 (where latest official is v3.4.5)
 zookeeper_debian_apt_repositories:
@@ -124,7 +124,7 @@ Custom IP per host group
 zookeeper_hosts: "
     {%- set ips = [] %}
     {%- for host in groups['zookeepers'] %}
-    {{- ips.append(dict(id=loop.index, host=host, ip=hostvars[host]['ansible_default_ipv4'].address)) }}
+    {{- ips.append(dict(id=loop.index, host=host, ip=hostvars[host]["ansible_facts"]["default_ipv4"]["address"])) }}
     {%- endfor %}
     {{- ips -}}"
 ```

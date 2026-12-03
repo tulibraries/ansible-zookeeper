@@ -14,8 +14,9 @@ _debian_8: >-
   {{
     ansible_facts["distribution"] == "Debian"
     and ansible_facts["distribution_version"] is version("8.0", ">=")
-  }}zookeeper_debian_systemd_enabled: "{{ _ubuntu_1504 or _debian_8 }}"
+  }}
 
+zookeeper_debian_systemd_enabled: "{{ _ubuntu_1504 or _debian_8 }}"
 zookeeper_debian_apt_install: false
 zookeeper_debian_apt_repositories: []
 apt_cache_timeout: 3600
