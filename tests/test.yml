@@ -6,12 +6,12 @@
     - shell: "ps aux | grep -i zookeeper"
       register: status
       failed_when: status.rc != 0
-      when: ansible_service_mgr != 'systemd'
+      when: ansible_facts["service_mgr"] != 'systemd'
 
     - shell: "systemctl status zookeeper | grep running"
       register: status
       failed_when: status.rc != 0
-      when: ansible_service_mgr == 'systemd'
+      when: ansible_facts["service_mgr"]  == 'systemd'
 
 #
 # Host hash playbook
