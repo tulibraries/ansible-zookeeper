@@ -42,7 +42,7 @@
   file: path={{zookeeper_dir}} state=directory owner=zookeeper group=zookeeper recurse=yes
   tags: bootstrap
 
-- name: "Create zookeeper {{item}} directory."
+- name: "Create zookeeper directory."
   file: path={{item}} state=directory owner=zookeeper group=zookeeper recurse=yes
   tags: bootstrap
   with_items:
